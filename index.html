@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Login</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <main class="container">
+    <section class="card">
+      <h1>Login</h1>
+      <form id="loginForm">
+        <input class="input" type="tel" id="phone" placeholder="Phone Number" required />
+        <input class="input" type="password" id="password" placeholder="Password" required />
+        <button class="btn primary" type="submit">Login</button>
+        <p class="muted">New user? <a href="register.html">Register</a></p>
+      </form>
+    </section>
+  </main>
+  <script src="app.js"></script>
+  <script>
+    document.getElementById("loginForm").addEventListener("submit", function(e) {
+      e.preventDefault();
+      const phone = document.getElementById("phone").value.trim();
+      const pass = document.getElementById("password").value;
+      if (login(phone, pass)) {
+        window.location.href = "home.html";
+      } else {
+        alert("Invalid login");
+      }
+    });
+    ensureSeedUser();
+  </script>
+</body>
+</html>
